@@ -15,7 +15,7 @@ chart for total sales over time.
 
 ## Screenshots
 
-![Dashboard Screenshot](/AutoBizz.png)
+![Dashboard Screenshot](public/AutoBizz.png)
 
 ## Features
 

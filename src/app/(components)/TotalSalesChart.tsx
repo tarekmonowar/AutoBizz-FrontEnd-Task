@@ -41,7 +41,6 @@ export default function TotalSalesChart() {
             Total Sales Over Time :
           </h2>
 
-          {/* Date Filter */}
           <form className="flex gap-2 mb-4" onSubmit={handleFilterSubmit}>
             <div>
               <Label htmlFor="startDate" className="text-md font-bold">
@@ -73,10 +72,7 @@ export default function TotalSalesChart() {
         {/* Chart */}
         {isLoading ? (
           <div className="animate-pulse space-y-3 pt-1">
-            {/* Skeleton for chart area */}
             <div className="w-full h-[460px] bg-gray-300 rounded"></div>
-
-            {/* Skeleton for title */}
             <div className="text-center mb-4 mt-10">
               <div className="w-1/3 h-6 bg-gray-300 mx-auto rounded"></div>
             </div>

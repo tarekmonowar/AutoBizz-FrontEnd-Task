@@ -29,7 +29,7 @@ export default function AutoBizzDashboard() {
 
   const result = data?.results?.Sales ?? [];
 
-  console.log(data?.pagination);
+  // console.log(data?.pagination);
 
   useEffect(() => {
     if (error) {
