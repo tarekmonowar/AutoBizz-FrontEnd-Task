@@ -37,41 +37,41 @@ export const SalesTable = ({
   };
 
   return (
-    <Card className="p-6 bg-slate-100 rounded-sm [box-shadow:rgba(9,30,66,0.25)_0px_1px_1px,rgba(9,30,66,0.13)_0px_0px_1px_1px]">
-      <div className="flex justify-between items-center mb-4">
-        <h2 className="text-2xl font-bold text-[#27680e]">Sales Data</h2>
+    <Card className="p-6 bg-slate-100 rounded-md border border-gray-300 [box-shadow:rgba(9,30,66,0.25)_0px_1px_1px,rgba(9,30,66,0.13)_0px_0px_1px_1px] xl:min-h-[70vh]">
+      <div className="flex justify-between items-center mb-3">
+        <h2 className="text-2xl font-bold text-[#27680e]">
+          Sales Data Table :
+        </h2>
       </div>
 
       <div className="rounded-md border">
-        <Table>
+        <Table className="w-full">
           <TableHeader>
-            <TableRow>
+            <TableRow className="bg-gray-200 hover:bg-gray-200  border-b border-gray-400">
               <TableHead>
-                <Button
-                  variant="ghost"
-                  size="sm"
+                <button
                   onClick={() => onSortChange("date")}
-                  className="flex items-center gap-2 hover:text-blue-500 text-blue-700 text-lg cursor-pointer hover:bg-slate-200 !px-11 rounded-sm"
+                  className="flex items-center gap-2 hover:text-green-900 text-green-800 font-semibold text-lg cursor-pointer hover:bg-gray-300 px-11 py-0.5 rounded"
                 >
                   Date
                   <ArrowUpDown className="h-5 w-5" />
-                </Button>
+                </button>
               </TableHead>
               <TableHead>
                 <Button
                   variant="ghost"
                   size="sm"
                   onClick={() => onSortChange("price")}
-                  className="flex items-center gap-1 hover:text-blue-500 text-blue-700 text-lg cursor-pointer hover:bg-slate-200  rounded-sm "
+                  className="flex items-center font-semibold gap-1 hover:text-green-900 text-green-800 text-lg cursor-pointer hover:bg-gray-300  rounded -ml-3"
                 >
                   Price
                   <ArrowUpDown className="h-4 w-4" />
                 </Button>
               </TableHead>
-              <TableHead className=" text-blue-700 text-lg   rounded-sm ">
+              <TableHead className="  text-green-800 text-lg font-semibold">
                 Customer Email
               </TableHead>
-              <TableHead className=" text-blue-700 text-lg rounded-sm text-center">
+              <TableHead className="  text-green-800 text-lg text-center font-semibold">
                 Phone Number
               </TableHead>
             </TableRow>

@@ -1,8 +1,7 @@
 "use client";
 
-import { ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import SmoothScroll from "./SmothScroll";
+import { ReactNode } from "react";
 
 const queryClient = new QueryClient();
 
@@ -12,8 +11,6 @@ interface LayoutWrapperProps {
 
 export default function LayoutWrapper({ children }: LayoutWrapperProps) {
   return (
-    <QueryClientProvider client={queryClient}>
-      <SmoothScroll>{children}</SmoothScroll>
-    </QueryClientProvider>
+    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   );
 }

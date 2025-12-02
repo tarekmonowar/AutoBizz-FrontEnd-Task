@@ -7,7 +7,7 @@ import { SalesFilters } from "./SalesFilters";
 import { SalesTable } from "./SalesTable";
 
 export default function AutoBizzDashboard() {
-  const [filters, setFilters] = useState<SalesFiltersType>({
+  const initialFilters: SalesFiltersType = {
     startDate: "2025-01-01",
     endDate: "2025-01-01",
     priceMin: "",
@@ -17,7 +17,9 @@ export default function AutoBizzDashboard() {
     sortOrder: "asc",
     after: null,
     before: null,
-  });
+  };
+  const [filters, setFilters] = useState<SalesFiltersType>(initialFilters);
+  const [prevPages, setPrevPages] = useState<string[]>([]);
 
   const { data, isLoading, error } = useQuery({
     queryKey: ["sales", filters],
@@ -25,13 +27,19 @@ export default function AutoBizzDashboard() {
     retry: 2,
   });
 
-  console.log(data);
+  const result = data?.results?.Sales ?? [];
+
+  console.log(data?.pagination);
 
   useEffect(() => {
     if (error) {
       console.log("Failed to fetch sales data. Please try again.", error);
     }
   }, [error]);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [filters.after, filters.before]);
 
   const handleFilterChange = (newFilters: Partial<SalesFiltersType>) => {
     setFilters((prev) => ({
@@ -40,6 +48,7 @@ export default function AutoBizzDashboard() {
       after: null,
       before: null,
     }));
+    setPrevPages([]);
   };
 
   const handleSortChange = (sortBy: "date" | "price") => {
@@ -51,16 +60,28 @@ export default function AutoBizzDashboard() {
       after: null,
       before: null,
     }));
+    setPrevPages([]);
   };
 
   const handlePageChange = (direction: "next" | "prev") => {
     if (!data?.pagination) return;
 
-    setFilters((prev) => ({
-      ...prev,
-      after: direction === "next" ? data.pagination.after : null,
-      before: direction === "prev" ? data.pagination.before : null,
-    }));
+    setFilters((prev) => {
+      if (direction === "next" && data.pagination.after) {
+        setPrevPages((stack) => [...stack, prev.after || ""]);
+        return { ...prev, after: data.pagination.after, before: null };
+      } else if (direction === "prev") {
+        const lastToken = prevPages[prevPages.length - 1] || null;
+        setPrevPages((stack) => stack.slice(0, -1));
+        return { ...prev, after: lastToken, before: null };
+      }
+      return prev;
+    });
+  };
+
+  const handleResetFilters = () => {
+    setFilters(initialFilters);
+    setPrevPages([]);
   };
 
   return (
@@ -80,24 +101,22 @@ export default function AutoBizzDashboard() {
         {/* Sales Data Table */}
         <div className="flex">
           {/* SideBar */}
-          <div className=" w-40 sm:w-52 md:w-72 xl:w-96  text-black  h-[70vh] mb-5 rounded-sm  py-2 shrink-0 sticky top-32 self-start [box-shadow:rgba(9,30,66,0.25)_0px_1px_1px,rgba(9,30,66,0.13)_0px_0px_1px_1px]">
+          <div className=" w-40 sm:w-52 md:w-72 xl:w-96  text-black xl:h-[70vh]  mb-5 rounded-sm  py-2 shrink-0 sticky top-16 md:top-24 xl:top-32 self-start [box-shadow:rgba(9,30,66,0.25)_0px_1px_1px,rgba(9,30,66,0.13)_0px_0px_1px_1px]">
             <SalesFilters
               filters={filters}
               onFilterChange={handleFilterChange}
+              onResetFilters={handleResetFilters}
             />
           </div>
           {/* Main Content */}
-          <div className="flex-1 lg:pl-5 pb-5">
+          <div className="flex-1 lg:pl-5 pb-5 overflow-x-auto">
             <SalesTable
-              sales={data?.results?.Sales ?? []}
+              sales={result}
               isLoading={isLoading}
               onSortChange={handleSortChange}
               onPageChange={handlePageChange}
-              hasNextPage={
-                (data?.results?.Sales?.length ?? 0) === 50 &&
-                !!data?.pagination?.after
-              }
-              hasPrevPage={!(filters.after == null && filters.before == null)}
+              hasNextPage={!!data?.pagination?.after && result.length === 50}
+              hasPrevPage={prevPages.length > 0}
             />
           </div>
         </div>

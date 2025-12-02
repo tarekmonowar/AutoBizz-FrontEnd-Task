@@ -34,10 +34,10 @@ export default function TotalSalesChart() {
   const totalSales = data?.results?.TotalSales ?? [];
 
   return (
-    <div className="bg-slate-100 pt-20 ">
+    <div className="bg-slate-100 py-20 ">
       <div className="max-w-[1382px] mx-auto w-full p-4">
-        <div className="flex justify-between mb-5">
-          <h2 className="text-3xl font-bold text-[#24640a] mb-4">
+        <div className="flex flex-col md:flex-row justify-between mb-5">
+          <h2 className="text-xl md:text-3xl font-bold text-[#24640a] mb-4">
             Total Sales Over Time :
           </h2>
 

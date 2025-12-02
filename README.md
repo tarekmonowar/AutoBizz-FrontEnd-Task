@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AutoBizz Sales Dashboard
 
-## Getting Started
+A simple one-page dashboard to view and analyze sales data. Built using
+**Next.js** and **React**, this dashboard communicates with a backend API to
+fetch and display sales data with filtering, sorting, pagination, and a line
+chart for total sales over time.
 
-First, run the development server:
+---
+
+## Live Demo
+
+[https://auto-bizz-front-end-task.vercel.app]
+
+---
+
+## Screenshots
+
+![Dashboard Screenshot](/AutoBizz.png)
+
+## Features
+
+### 1. Date Range Filter
+
+- Two inputs: **Start Date** and **End Date**.
+- Selecting dates reloads the sales data from the API.
+
+### 2. Additional Filter Options
+
+- **Minimum Price**
+- **Customer Email**
+- **Phone Number**
+- Filters update the sales table in real-time using API parameters.
+
+### 3. Time-Series Chart
+
+- Displays **Total Sales over Time**.
+- Implemented using **Recharts**.
+- Updates automatically when the date range or other filters are changed.
+
+### 4. Sales Table
+
+- Displays all sales items in a table.
+- Shows **50 items per page**.
+- Supports **sorting** by Date and Price.
+- Implements **pagination** using `before` and `after` tokens from the API.
+
+### 5. Sorting
+
+- Small icon next to **Date** and **Price** columns.
+- Clicking toggles ascending/descending order.
+
+### 6. Pagination
+
+- **Next** button uses the `after` token.
+- **Previous** button uses the `before` token.
+- Correctly handles last page scenarios to prevent blank jumps.
+
+### 7. Features
+
+- **Caching** with **React Query** to avoid refetching old pages/filters.
+- Fully **responsive design** for Desktop, Tablet, and Mobile.
+
+---
+
+## Technologies Used
+
+- **Framework:** Next.js / React
+- **State Management:** React Query
+- **Styling:** Tailwind CSS
+- **Chart Library:** Recharts
+- **Icons:** Lucide React
+- **Table Components:** Shadcn/UI Table
+
+---
+
+### Installation
+
+1. Clone the repository:
 
 ```bash
+git clone https://github.com/tarekmonowar/AutoBizz-FrontEnd-Task.git
+npm install
+cd ./my-app
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
