@@ -17,6 +17,9 @@ export const metadata: Metadata = {
   title: "AutoBizz Dashboard",
   description:
     "AutoBizz Dashboard created by Tarek Monowar for job task assessment.",
+  icons: {
+    icon: "/images.png",
+  },
 };
 
 export default function RootLayout({
