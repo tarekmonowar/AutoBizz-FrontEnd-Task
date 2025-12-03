@@ -39,7 +39,7 @@ export default function AutoBizzDashboard() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [filters.after, filters.before]);
+  }, [filters]);
 
   const handleFilterChange = (newFilters: Partial<SalesFiltersType>) => {
     setFilters((prev) => ({
